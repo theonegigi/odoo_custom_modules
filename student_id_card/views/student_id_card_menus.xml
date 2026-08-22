@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <menuitem name="School ID Card" id="menu_root_idcard"/>
+        <menuitem name="Students" id="menu_idcard_student" parent="menu_root_idcard" action="action_student_master"/>
+</odoo>

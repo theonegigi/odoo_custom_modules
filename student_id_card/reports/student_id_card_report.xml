@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="report_student_id_card_print" model="ir.actions.report">
+            <field name="name">Print Student ID Card</field>
+            <field name="model">school.student.master</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">student_id_card.student_id_card_report</field>
+            <field name="report_file">student_id_card.student_id_card_report</field>
+            <field name="binding_model_id" ref="model_school_student_master"/>
+            <field name="binding_type">report</field>
+        </record>
+
+        <template id="student_id_card_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <h2 class="text-center">ABC INTERNATIONAL SCHOOL</h2>
+                        <h3 class="text-center">STUDENT ID CARD</h3>
+                        <br/>
+
+                        <table class="table table-borderless">
+                            <tr>
+                                <td>Student Name</td>
+                                <td>:</td>
+                                <td><span t-field="doc.name"/></td>
+                            </tr>
+                            <tr>
+                                <td>Student ID</td>
+                                <td>:</td>
+                                <td><span t-field="doc.student_id"/></td>
+                            </tr>
+                            <tr>
+                                <td>Gender</td>
+                                <td>:</td>
+                                <td><span t-field="doc.gender"/></td>
+                            </tr>
+                            <tr>
+                                <td>Date of Birth</td>
+                                <td>:</td>
+                                <td><span t-field="doc.date_of_birth"/></td>
+                            </tr>
+                            <tr>
+                                <td>Class</td>
+                                <td>:</td>
+                                <td><span t-field="doc.class_name"/></td>
+                            </tr>
+                            <tr>
+                                <td>Academic Year</td>
+                                <td>:</td>
+                                <td><span t-field="doc.academic_year"/></td>
+                            </tr>
+                            <tr>
+                                <td>Date of Issue</td>
+                                <td>:</td>
+                                <td><span t-field="doc.date_issue"/></td>
+                            </tr>
+                        </table>
+
+                        <br/>
+                        <h4>SUBJECTS</h4>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Subject Code</th>
+                                    <th>Subject Name</th>
+                                    <th>Teacher</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.subject_ids" t-as="subj" t-iteration="row">
+                                    <td><span t-esc="row.index + 1"/></td>
+                                    <td><span t-field="subj.subject_code"/></td>
+                                    <td><span t-field="subj.name"/></td>
+                                    <td><span t-field="subj.teacher_name"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </template>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+        <record id="view_student_master_form" model="ir.ui.view">
+            <field name="name">school.student.master.form</field>
+            <field name="model">school.student.master</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="student_id"/>
+                            <field name="gender"/>
+                            <field name="date_of_birth"/>
+                            <field name="class_name"/>
+                            <field name="academic_year"/>
+                            <field name="date_issue"/>
+                        </group>
+                        <group string="Subjects">
+                            <field name="subject_ids">
+                                <list>
+                                    <field name="subject_code"/>
+                                    <field name="name"/>
+                                    <field name="teacher_name"/>
+                                </list>
+                            </field>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_student_master_list" model="ir.ui.view">
+            <field name="name">school.student.master.list</field>
+            <field name="model">school.student.master</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="student_id"/>
+                    <field name="class_name"/>
+                    <field name="academic_year"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_student_master" model="ir.actions.act_window">
+            <field name="name">Student Master List</field>
+            <field name="res_model">school.student.master</field>
+            <field name="view_mode">list,form</field>
+        </record>
+</odoo>
