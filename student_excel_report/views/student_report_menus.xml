@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem
+        id="menu_student_excel_root"
+        name="Student Excel"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_excel_student_ids"
+        name="Student IDs"
+        parent="menu_student_excel_root"
+        action="action_excel_student_id"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_excel_students"
+        name="Students"
+        parent="menu_student_excel_root"
+        action="action_excel_student"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_excel_student_report"
+        name="Student Excel Report"
+        parent="menu_student_excel_root"
+        action="action_student_excel_report"
+        sequence="30"
+    />
+
+</odoo>

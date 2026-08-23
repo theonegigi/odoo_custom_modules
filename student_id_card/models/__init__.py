@@ -1,2 +1,1 @@
-from . import student_master
-from . import student_subject
+from . import student_id_card

@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-        <menuitem name="School ID Card" id="menu_root_idcard"/>
-        <menuitem name="Students" id="menu_idcard_student" parent="menu_root_idcard" action="action_student_master"/>
+    <menuitem
+        id="menu_student_id_card_root"
+        name="Student ID Card"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_student_id_card"
+        name="Students"
+        parent="menu_student_id_card_root"
+        action="action_student_id_card"
+        sequence="10"
+    />
 </odoo>

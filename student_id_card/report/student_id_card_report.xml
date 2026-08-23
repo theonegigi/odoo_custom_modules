@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="report_student_id_card">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page"
+                         style="font-family:Arial, sans-serif;">
+
+                        <!-- ================= HEADER ================= -->
+
+                    <div style="
+                         text-align:center;
+                         margin-bottom:15px;
+                    ">
+
+                    <div style="
+                         font-size:24px;
+                         font-weight:bold;
+                         color:#183b6b;
+                         text-align:center;
+                    ">
+                     ABC INTERNATIONAL SCHOOL
+                   </div>
+
+    <!-- Center line -->
+                   <div style="
+                        width:70%;
+                        margin:8px auto;
+                        border-top:1px solid #555;
+                   ">
+                  </div>
+
+                  <div style="
+                       font-size:16px;
+                       font-weight:bold;
+                       text-align:center;
+                       ">
+                        STUDENT ID CARD
+                  </div>
+               </div>
+
+                        <!-- ================= STUDENT INFORMATION ================= -->
+
+                        <div style="
+                            margin-top:20px;
+                            border:1px solid #777;
+                            padding:12px 18px;
+                        ">
+
+                            <table style="
+                                width:100%;
+                                border-collapse:collapse;
+                            ">
+
+                                <tr>
+                                    <td style="width:22%; padding:5px;">
+                                        <strong>Student Name</strong>
+                                    </td>
+
+                                    <td style="width:3%; padding:5px;">
+                                        :
+                                    </td>
+
+                                    <td style="padding:5px;">
+                                        <t t-esc="o.name"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding:5px;">
+                                        <strong>Student ID</strong>
+                                    </td>
+
+                                    <td style="padding:5px;">:</td>
+
+                                    <td style="padding:5px;">
+                                        <t t-esc="o.student_code"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding:5px;">
+                                        <strong>Gender</strong>
+                                    </td>
+
+                                    <td style="padding:5px;">:</td>
+
+                                    <td style="padding:5px;">
+                                        <t t-if="o.gender == 'male'">
+                                            Male
+                                        </t>
+
+                                        <t t-if="o.gender == 'female'">
+                                            Female
+                                        </t>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding:5px;">
+                                        <strong>Date of Birth</strong>
+                                    </td>
+
+                                    <td style="padding:5px;">:</td>
+
+                                    <td style="padding:5px;">
+                                        <t t-esc="o.date_of_birth"/>
+                                    </td>
+                                </tr>
+<tr>
+                                    <td style="padding:5px;">
+                                        <strong>Class</strong>
+                                    </td>
+
+                                    <td style="padding:5px;">:</td>
+
+                                    <td style="padding:5px;">
+                                        <t t-esc="o.class_name"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding:5px;">
+                                        <strong>Academic Year</strong>
+                                    </td>
+
+                                    <td style="padding:5px;">:</td>
+
+                                    <td style="padding:5px;">
+                                        <t t-esc="o.academic_year"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="padding:5px;">
+                                        <strong>Date of Issue</strong>
+                                    </td>
+
+                                    <td style="padding:5px;">:</td>
+
+                                    <td style="padding:5px;">
+                                        <t t-esc="o.date_of_issue"/>
+                                    </td>
+                                </tr>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- ================= SUBJECTS ================= -->
+
+                        <div style="
+                            text-align:center;
+                            font-size:16px;
+                            font-weight:bold;
+                            margin-top:18px;
+                            margin-bottom:8px;
+                        ">
+                            SUBJECTS
+                        </div>
+
+
+                        <table style="
+                            width:100%;
+                            border-collapse:collapse;
+                            font-size:12px;
+                        ">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th style="
+                                        border:1px solid #777;
+                                        padding:7px;
+                                        width:8%;
+                                        background:#d9e2f3;
+                                    ">
+                                        No.
+                                    </th>
+
+                                    <th style="
+                                        border:1px solid #777;
+                                        padding:7px;
+                                        width:22%;
+                                        background:#d9e2f3;
+                                    ">
+                                        Subject Code
+                                    </th>
+
+                                    <th style="
+                                        border:1px solid #777;
+                                        padding:7px;
+                                        width:40%;
+                                        background:#d9e2f3;
+                                    ">
+                                        Subject Name
+                                    </th>
+
+                                    <th style="
+                                        border:1px solid #777;
+                                        padding:7px;
+                                        width:30%;
+                                        background:#d9e2f3;
+                                    ">
+                                        Teacher
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                <t t-foreach="o.subject_ids" t-as="subject">
+                                    <tr>
+
+                                        <td style="
+                                            border:1px solid #777;
+                                            padding:7px;
+                                            text-align:center;
+                                        ">
+                                            <t t-esc="subject_index + 1"/>
+                                        </td>
+
+
+                                        <td style="
+                                            border:1px solid #777;
+                                            padding:7px;
+                                        ">
+                                            <t t-esc="subject.subject_code"/>
+                                        </td>
+
+
+                                        <td style="
+                                            border:1px solid #777;
+                                            padding:7px;
+                                        ">
+                                            <t t-esc="subject.subject_name"/>
+                                        </td>
+
+
+                                        <td style="
+                                            border:1px solid #777;
+                                            padding:7px;
+                                        ">
+                                            <t t-esc="subject.teacher"/>
+                                        </td>
+
+                                    </tr>
+
+                                </t>
+
+                            </tbody>
+
+                        </table>
+
+                        <!-- ================= SIGNATURES ================= -->
+
+                        <table style="
+                              width:100%;
+                              border-collapse:collapse;
+                              border:none !important;
+                              margin-top:45px;
+                              ">
+
+                       <tr style="border:none !important;">
+
+                                 <!-- SCHOOL PRINCIPAL -->
+                       <td style="
+                          width:50%;
+                          border:none !important;
+                          text-align:center;
+                          vertical-align:top;
+                          ">
+
+                           <div style="
+                                width:150px;
+                                margin:0 auto;
+                                border-top:1px solid #555;
+                                padding-top:5px;
+                                text-align:center;
+                              ">
+                             <span style="
+                        font-size:12px;
+                        color:#555;
+                           ">
+                         School Principal
+                      </span>
+            </div>
+
+        </td>
+
+
+        <!-- AUTHORIZED SIGN -->
+                   <td style="
+                       width:50%;
+                       border:none !important;
+                       text-align:center;
+                       vertical-align:top;
+                       ">
+
+                   <div style="
+                        width:150px;
+                        margin:0 auto;
+                        border-top:1px solid #555;
+                        padding-top:5px;
+                        text-align:center;
+                         ">
+                       <span style="
+                           font-size:12px;
+                           color:#555;
+                           ">
+                              Authorized Sign
+                        </span>
+                    </div>
+
+        </td>
+
+    </tr>
+
+</table>
+
+
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>
