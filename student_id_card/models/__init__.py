@@ -1,1 +1,0 @@
-from . import student_id_card
